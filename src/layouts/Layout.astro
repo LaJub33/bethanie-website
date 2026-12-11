@@ -5,9 +5,16 @@ import "../global.css";
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title = "Bethanie" } = Astro.props;
+const SITE_NAME = "La Béthanie";
+const DEFAULT_TITLE = "La Béthanie – Ferme maraîchère bio à Saint-Morillon";
+const DEFAULT_DESCRIPTION =
+  "La Béthanie est une ferme maraîchère biologique et une association culturelle et paysanne à Saint-Morillon (33). Légumes de saison, paniers à commander, évènements et espace test agricole.";
+
+const { title, description = DEFAULT_DESCRIPTION } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE;
 ---
 
 <html lang="fr">
@@ -25,7 +32,8 @@ const { title = "Bethanie" } = Astro.props;
       href="/favicon-white.svg"
       media="(prefers-color-scheme: dark)"
     />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
       rel="stylesheet"
       type="text/css"
@@ -33,7 +41,13 @@ const { title = "Bethanie" } = Astro.props;
     />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
   </head>
   <body>
     <Header />
